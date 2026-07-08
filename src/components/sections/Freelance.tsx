@@ -97,7 +97,7 @@ export default function Freelance() {
             </p>
           </div>
           <Button variant="link" className="text-amber-primary font-accent uppercase tracking-widest font-bold">
-             Check Demo Site →
+             Check Demo Site → lohva.in
           </Button>
         </motion.div>
       </div>
