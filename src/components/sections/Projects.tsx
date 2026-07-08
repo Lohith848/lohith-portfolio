@@ -24,6 +24,7 @@ const projects: Project[] = [
     stack: ["Next.js", "Supabase", "shadcn/ui", "WA Integration"],
     desc: "A student food ordering PWA replacing WhatsApp/phone chaos for a local hostel restaurant. Orders dispatch pre-filled messages to owner.",
     status: "live",
+    demo: "https://use-dineflow.vercel.app/",
     icon: Utensils,
     featured: true,
   },
@@ -61,6 +62,7 @@ const projects: Project[] = [
     stack: ["HTML/CSS", "Interactivity", "Design"],
     desc: "Freelance redesign for Shiva Dental Clinic in Coimbatore. Transformed outdated site into modern responsive one.",
     status: "live",
+    demo: "https://dentalcare-clinic-site.vercel.app/",
     icon: Github,
   },
 ];
