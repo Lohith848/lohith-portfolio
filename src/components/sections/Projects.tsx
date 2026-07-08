@@ -23,7 +23,7 @@ const projects: Project[] = [
     type: "Full-Stack WebApp",
     stack: ["Next.js", "Supabase", "shadcn/ui", "WA Integration"],
     desc: "A student food ordering PWA replacing WhatsApp/phone chaos for a local hostel restaurant. Orders dispatch pre-filled messages to owner.",
-    status: "in-dev",
+    status: "live",
     icon: Utensils,
     featured: true,
   },
