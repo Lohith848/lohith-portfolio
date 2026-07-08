@@ -46,7 +46,7 @@ export default function About() {
             "OS       : Windows 11 (ASUS F16)",
             "Location : Coimbatore, Tamil Nadu",
             "Status   : Building",
-            "College  : B.E. CSE, Year 1",
+            "College  : B.E. CSE, 2nd Year",
             "GitHub   : @Lohith848",
             "Domain   : lohva.in",
             "",
