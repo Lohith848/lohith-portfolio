@@ -1,3 +1,4 @@
+
 import { motion } from "motion/react";
 import { Github, Linkedin, Mail, MapPin, Send, Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -7,14 +8,42 @@ import { Textarea } from "@/components/ui/textarea";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [formData, setFormData] = useState({ name: "", contact: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    // Simulate API call
-    setTimeout(() => {
-      setStatus("success");
-    }, 1500);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: "95167aba-5856-42f1-b4e3-3dcaec8f32fc", // paste your Web3Forms key here
+          name: formData.name,
+          email_or_whatsapp: formData.contact,
+          message: formData.message,
+          subject: `New portfolio message from ${formData.name}`,
+          from_name: "Lohith Portfolio",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setStatus("success");
+        setFormData({ name: "", contact: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setStatus("error");
+    }
   };
 
   return (
@@ -97,17 +126,39 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
                 <label className="text-[10px] uppercase font-mono tracking-widest opacity-40">Your Name</label>
-                <Input required className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-12" placeholder="ALAN TURING" />
+                <Input
+                  required
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-12"
+                  placeholder="ALAN TURING"
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase font-mono tracking-widest opacity-40">Email / WhatsApp</label>
-                <Input required type="text" className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-12" placeholder="+91 00000 00000" />
+                <Input
+                  required
+                  type="text"
+                  name="contact"
+                  value={formData.contact}
+                  onChange={handleChange}
+                  className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-12"
+                  placeholder="+91 00000 00000"
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase font-mono tracking-widest opacity-40">Mission Brief</label>
-                <Textarea required className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-32 resize-none" placeholder="Let's build a..." />
+                <Textarea
+                  required
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-32 resize-none"
+                  placeholder="Let's build a..."
+                />
               </div>
-              
+
               <Button type="submit" disabled={status === "sending"} className="w-full bg-amber-primary hover:bg-amber-dim text-background rounded-none h-14 font-accent font-bold uppercase tracking-[0.2em] group">
                 {status === "sending" ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : (
                   <>
@@ -116,6 +167,12 @@ export default function Contact() {
                   </>
                 )}
               </Button>
+
+              {status === "error" && (
+                <p className="text-red-500 text-xs font-mono text-center">
+                  Transmission failed. Try again or email me directly.
+                </p>
+              )}
 
               <div className="pt-4 flex items-center gap-2 opacity-20 font-mono text-[10px] uppercase tracking-tighter">
                  <div className="w-2 h-2 bg-amber-primary rounded-full animate-pulse" />
