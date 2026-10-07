@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Github, Linkedin, Terminal, Zap } from "lucide-react";
+import { Menu, X, Github, Linkedin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -14,7 +14,6 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isTerminal, setIsTerminal] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,32 +23,22 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    if (isTerminal) {
-      document.documentElement.classList.add("terminal");
-      document.documentElement.classList.remove("dark");
-    } else {
-      document.documentElement.classList.add("dark");
-      document.documentElement.classList.remove("terminal");
-    }
-  }, [isTerminal]);
-
   return (
     <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
-        scrolled ? "bg-background/80 backdrop-blur-md border-b" : "bg-transparent"
+        scrolled ? "bg-background/95 border-b border-border" : "bg-transparent"
       )}
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <div className="paper-page flex justify-between items-center">
         <motion.a
           href="#"
-          className="text-2xl font-heading font-bold flex items-center gap-1 group"
+          className="text-2xl font-heading flex items-center gap-1 group h-display"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
         >
           <span>Lohith G</span>
-          <span className="text-amber-primary group-hover:animate-pulse">.</span>
+          <span className="text-amber-primary">.</span>
         </motion.a>
 
         {/* Desktop Nav */}
@@ -58,7 +47,7 @@ export default function Navbar() {
             <motion.a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium hover:text-amber-primary transition-colors uppercase tracking-widest font-accent"
+              className="text-sm typed-link font-sans"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
@@ -67,20 +56,11 @@ export default function Navbar() {
             </motion.a>
           ))}
           <div className="flex items-center gap-4 ml-4">
-            <button
-              onClick={() => setIsTerminal(!isTerminal)}
-              className="p-2 hover:bg-accent rounded-none border border-transparent hover:border-primary transition-all flex items-center gap-2"
-              title={isTerminal ? "Switch to Standard Mode" : "Switch to Terminal Mode"}
-            >
-              {isTerminal ? <Zap className="w-4 h-4" /> : <Terminal className="w-4 h-4" />}
-              <span className="text-[10px] font-mono tracking-tighter uppercase font-bold">
-                {isTerminal ? "STD" : "TRM"}
-              </span>
-            </button>
             <a
               href="https://github.com/Lohith848"
               target="_blank"
-              className="p-2 hover:bg-accent rounded-full transition-colors"
+              className="p-2 border border-border bg-card hover:border-primary transition-colors"
+              aria-label="GitHub"
             >
               <Github className="w-4 h-4" />
             </a>
@@ -90,12 +70,11 @@ export default function Navbar() {
         {/* Mobile Toggle */}
         <div className="md:hidden flex items-center gap-4">
           <button
-            onClick={() => setIsTerminal(!isTerminal)}
-            className="p-2 hover:bg-accent border border-transparent hover:border-primary transition-all flex items-center gap-2"
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-2 border border-border bg-card"
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
-            {isTerminal ? <Zap className="w-3 h-3" /> : <Terminal className="w-3 h-3" />}
-          </button>
-          <button onClick={() => setIsOpen(!isOpen)} className="p-2">
             {isOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -105,17 +84,18 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background/95 backdrop-blur-lg border-b overflow-hidden"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.6, ease: [0.2, 0.7, 0.1, 1] }}
+            className="md:hidden fixed inset-y-0 right-0 w-[min(88vw,360px)] bg-card border-l border-border shadow-2xl overflow-hidden"
           >
-            <div className="flex flex-col p-6 gap-6">
+            <div className="flex flex-col p-8 gap-6 pt-24">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-lg font-bold uppercase tracking-widest font-accent"
+                  className="text-lg typed-link font-sans"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.name}

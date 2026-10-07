@@ -62,17 +62,16 @@ const certs: Certificate[] = [
 
 export default function Certifications() {
   return (
-    <section className="py-24 px-6 max-w-7xl mx-auto">
-      <div className="mb-16">
-        <span className="font-accent text-amber-primary text-xs uppercase tracking-[0.3em] font-bold block mb-4">
-          // PROOF OF KNOWLEDGE
-        </span>
-        <h2 className="text-4xl md:text-5xl font-heading font-bold">
+    <section className="paper-section">
+      <aside className="paper-rail">
+        <span className="paper-label">// PROOF OF KNOWLEDGE</span>
+      </aside>
+      <div className="paper-body">
+        <h2 className="text-4xl md:text-5xl font-heading mb-12 h-display">
           Certifications<span className="text-amber-primary">.</span>
         </h2>
-      </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid md:grid-cols-2 gap-6">
         {certs.map((cert, i) => (
           <motion.div
             key={cert.name}
@@ -81,11 +80,11 @@ export default function Certifications() {
             transition={{ delay: i * 0.1 }}
             viewport={{ once: true }}
             whileHover={{ y: -10, rotate: 1 }}
-            className="p-6 border-2 border-border bg-card shadow-xl flex flex-col justify-between relative"
+            className="sheet flex flex-col justify-between relative"
           >
             <div className="mb-8">
               <div className="flex justify-between items-start mb-6">
-                 <div className="p-2 bg-muted text-amber-primary">
+                 <div className="p-2 border border-border text-amber-primary">
                     <Award className="w-6 h-6" />
                  </div>
                  {cert.status === "In Progress" && (
@@ -112,11 +111,12 @@ export default function Certifications() {
             </div>
 
             {/* Visual Pin */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-amber-primary/20 rounded-full border-2 border-amber-primary flex items-center justify-center">
-               <div className="w-1 h-1 bg-amber-primary rounded-full shadow-[0_0_5px_var(--color-amber-primary)]" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-card rounded-full border-2 border-amber-primary flex items-center justify-center">
+               <div className="w-1 h-1 bg-amber-primary rounded-full" />
             </div>
           </motion.div>
         ))}
+      </div>
       </div>
     </section>
   );

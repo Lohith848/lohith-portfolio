@@ -2,26 +2,26 @@ import { motion } from "motion/react";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts";
 
 const data = [
-  { name: "Stocks/large cap", value: 40, color: "#C8A97A" },
-  { name: "Midcap / Smallcap", value: 30, color: "#9A7D56" },
-  { name: "Gold / Silver ETFs", value: 20, color: "#444440" },
-  { name: "Cash / Emergency", value: 10, color: "#222220" },
+  { name: "Stocks/large cap", value: 40, color: "#2A3DB0" },
+  { name: "Midcap / Smallcap", value: 30, color: "#25221F" },
+  { name: "Gold / Silver ETFs", value: 20, color: "#6C6A66" },
+  { name: "Cash / Emergency", value: 10, color: "#D8D7D1" },
 ];
 
 export default function Finance() {
   return (
-    <section className="py-24 px-6 max-w-7xl mx-auto overflow-hidden">
-      <div className="flex flex-col lg:flex-row gap-16 items-center">
-        <div className="flex-1 space-y-8">
+    <section className="paper-section overflow-hidden">
+      <aside className="paper-rail">
+        <span className="paper-label">// MONEY MOVES</span>
+      </aside>
+      <div className="paper-body grid lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] gap-12 items-center">
+        <div className="space-y-8">
           <motion.div
              initial={{ opacity: 0, x: -30 }}
              whileInView={{ opacity: 1, x: 0 }}
              viewport={{ once: true }}
           >
-            <span className="font-accent text-amber-primary text-xs uppercase tracking-[0.3em] font-bold block mb-4">
-              // MONEY MOVES
-            </span>
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8">
+            <h2 className="text-4xl md:text-5xl font-heading mb-8 h-display">
               Portfolio Discipline<span className="text-amber-primary">.</span>
             </h2>
             <div className="space-y-6 text-lg text-muted-foreground font-sans leading-relaxed max-w-xl">
@@ -30,11 +30,11 @@ export default function Finance() {
                 Compounding is a long game, and I'm starting now.
               </p>
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 border border-border bg-card">
+                <div className="sheet p-4">
                    <p className="text-xs uppercase opacity-40 mb-1 font-mono">Status</p>
                    <p className="font-heading font-bold text-amber-primary tracking-widest">INVESTING</p>
                 </div>
-                <div className="p-4 border border-border bg-card">
+                <div className="sheet p-4">
                    <p className="text-xs uppercase opacity-40 mb-1 font-mono">Platform</p>
                    <p className="font-heading font-bold tracking-widest">GROWW / ZERODHA</p>
                 </div>
@@ -48,7 +48,7 @@ export default function Finance() {
           </motion.div>
         </div>
 
-        <div className="flex-1 w-full flex items-center justify-center p-8 bg-card border-2 border-border relative">
+        <div className="w-full flex items-center justify-center p-8 sheet relative">
           {/* Custom Donut Chart */}
           <div className="w-full h-[400px] flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
@@ -68,8 +68,8 @@ export default function Finance() {
                   ))}
                 </Pie>
                 <Tooltip 
-                   contentStyle={{ backgroundColor: '#111', border: '1px solid #222', borderRadius: '0' }}
-                   itemStyle={{ color: '#fff', fontSize: '10px', textTransform: 'uppercase' }}
+                   contentStyle={{ backgroundColor: '#FFFFFF', border: '1px solid rgba(37,34,31,.18)', borderRadius: '0' }}
+                   itemStyle={{ color: '#25221F', fontSize: '10px', textTransform: 'uppercase' }}
                 />
               </PieChart>
             </ResponsiveContainer>

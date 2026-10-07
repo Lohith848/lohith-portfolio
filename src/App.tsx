@@ -11,13 +11,22 @@ import Certifications from "@/components/sections/Certifications";
 import Finance from "@/components/sections/Finance";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
-import AsciiCursor from "@/components/ui/AsciiCursor";
 
 export default function App() {
   return (
-    <div className="dark transition-colors duration-500 min-h-screen selection:bg-primary/30 selection:text-primary">
+    <div className="portfolio-root selection:bg-primary/20 selection:text-primary">
       <TooltipProvider>
-        <AsciiCursor />
+        <svg aria-hidden="true" width="0" height="0" className="absolute">
+          <filter id="ink">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" />
+            <feGaussianBlur stdDeviation="0.2" />
+          </filter>
+          <filter id="rough-edge">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="7" result="t" />
+            <feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" />
+          </filter>
+        </svg>
         <Navbar />
         
         <main>

@@ -7,8 +7,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-import SpotlightCard from "@/components/ui/SpotlightCard";
-
 const skillCategories = [
   {
     title: "Languages",
@@ -38,17 +36,16 @@ const skillCategories = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 px-6 max-w-7xl mx-auto">
-      <div className="mb-16">
-        <span className="font-accent text-amber-primary text-xs uppercase tracking-[0.3em] font-bold block mb-4">
-          // STACK
-        </span>
-        <h2 className="text-4xl md:text-5xl font-heading font-bold">
+    <section id="skills" className="paper-section">
+      <aside className="paper-rail">
+        <span className="paper-label">// STACK</span>
+      </aside>
+      <div className="paper-body">
+        <h2 className="text-4xl md:text-5xl font-heading mb-12 h-display">
           Technical Toolkit<span className="text-amber-primary">.</span>
         </h2>
-      </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-2 gap-6">
         <TooltipProvider>
           {skillCategories.map((category, idx) => (
             <motion.div
@@ -58,9 +55,8 @@ export default function Skills() {
               transition={{ delay: idx * 0.1 }}
               viewport={{ once: true }}
             >
-              <SpotlightCard className="h-full p-8 border-2 border-border bg-card hover:border-amber-primary/50 transition-colors group">
-                <h3 className="font-heading text-xl font-bold mb-6 flex items-center gap-3">
-                  <span className="w-1 h-6 bg-amber-primary block" />
+              <div className="sheet h-full group">
+                <h3 className="font-heading text-xl mb-6 flex items-center gap-3">
                   {category.title}
                 </h3>
                 <div className="flex flex-wrap gap-2 relative z-20">
@@ -69,7 +65,7 @@ export default function Skills() {
                       <TooltipTrigger asChild>
                         <Badge
                           variant="secondary"
-                          className="bg-muted hover:bg-amber-primary hover:text-background transition-all duration-300 rounded-none px-3 py-1 text-sm font-mono cursor-default"
+                          className="bg-transparent border border-border hover:border-amber-primary hover:text-amber-primary transition-all duration-300 rounded-none px-3 py-1 text-sm font-mono cursor-default"
                         >
                           {skill}
                         </Badge>
@@ -82,10 +78,11 @@ export default function Skills() {
                     </Tooltip>
                   ))}
                 </div>
-              </SpotlightCard>
+              </div>
             </motion.div>
           ))}
         </TooltipProvider>
+      </div>
       </div>
     </section>
   );

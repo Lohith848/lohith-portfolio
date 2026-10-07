@@ -14,24 +14,20 @@ export default function TerminalCard({ title, lines, className }: TerminalCardPr
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       className={cn(
-        "bg-card border-2 border-border shadow-2xl overflow-hidden font-mono text-sm",
+        "sheet overflow-hidden font-mono text-sm",
         className
       )}
     >
       {/* Header */}
-      <div className="bg-muted px-4 py-2 border-b-2 border-border flex justify-between items-center">
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-500/50" />
-          <div className="w-2.5 h-2.5 rounded-full bg-amber-primary/50" />
-          <div className="w-2.5 h-2.5 rounded-full bg-green-500/50" />
-        </div>
+      <div className="px-0 pb-4 border-b border-border flex justify-between items-center">
+        <div className="text-amber-primary">///</div>
         <span className="text-[10px] uppercase tracking-widest opacity-50 font-bold">
           {title}
         </span>
       </div>
 
       {/* Body */}
-      <div className="p-6 space-y-1">
+      <div className="pt-6 space-y-1">
         {lines.map((line, i) => (
           <motion.div
             key={i}
@@ -44,7 +40,7 @@ export default function TerminalCard({ title, lines, className }: TerminalCardPr
             {line.startsWith(">") ? (
               <span className="text-amber-primary shrink-0">&gt;</span>
             ) : line.startsWith("$") ? (
-              <span className="text-blue-400 shrink-0">$</span>
+              <span className="text-amber-primary shrink-0">$</span>
             ) : null}
             <span
               className={cn(

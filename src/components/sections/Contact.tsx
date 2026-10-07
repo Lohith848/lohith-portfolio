@@ -47,54 +47,54 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 max-w-7xl mx-auto">
-      <div className="grid lg:grid-cols-2 gap-16 items-start">
+    <section id="contact" className="paper-section">
+      <aside className="paper-rail">
+        <span className="paper-label">// CONNECT</span>
+      </aside>
+      <div className="paper-body grid lg:grid-cols-2 gap-16 items-start">
         <div className="space-y-12">
           <div>
-            <span className="font-accent text-amber-primary text-xs uppercase tracking-[0.3em] font-bold block mb-4">
-              // CONNECT
-            </span>
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-8 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-heading mb-8 leading-tight h-display">
               Ready to vibe through a project?
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I'm usually available. I'm always building. 
+              I'm usually available. I'm always building.
               Let's build something that actually works.
             </p>
           </div>
 
           <div className="space-y-6">
             <a href="mailto:lohithg080408@gmail.com" className="flex items-center gap-6 group">
-               <div className="p-4 bg-muted group-hover:bg-amber-primary group-hover:text-background transition-all">
-                  <Mail className="w-6 h-6" />
-               </div>
-               <div>
-                  <p className="text-[10px] uppercase font-mono opacity-40">email</p>
-                  <p className="font-heading font-bold text-lg">lohithg080408@gmail.com</p>
-               </div>
+              <div className="p-4 border border-border group-hover:border-amber-primary group-hover:text-amber-primary transition-all">
+                <Mail className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-[10px] uppercase font-mono opacity-40">email</p>
+                <p className="font-heading font-bold text-lg">lohithg080408@gmail.com</p>
+              </div>
             </a>
             <div className="flex items-center gap-6 group">
-               <div className="p-4 bg-muted">
-                  <MapPin className="w-6 h-6" />
-               </div>
-               <div>
-                  <p className="text-[10px] uppercase font-mono opacity-40">location</p>
-                  <p className="font-heading font-bold text-lg">Coimbatore, Tamil Nadu</p>
-               </div>
+              <div className="p-4 border border-border">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-[10px] uppercase font-mono opacity-40">location</p>
+                <p className="font-heading font-bold text-lg">Coimbatore, Tamil Nadu</p>
+              </div>
             </div>
           </div>
 
           <div className="flex gap-4 pt-8">
-             <Button variant="outline" className="rounded-none border-2 border-border gap-2 font-accent uppercase text-xs p-6" asChild>
-                <a href="https://github.com/Lohith848" target="_blank">
-                  <Github className="w-4 h-4" /> Github
-                </a>
-             </Button>
-             <Button variant="outline" className="rounded-none border-2 border-border gap-2 font-accent uppercase text-xs p-6" asChild>
-                <a href="https://linkedin.com/in/lohithbuilds/" target="_blank">
-                  <Linkedin className="w-4 h-4" /> Linkedin
-                </a>
-             </Button>
+            <Button variant="outline" className="stamp gap-2" asChild>
+              <a href="https://github.com/Lohith848" target="_blank">
+                <Github className="w-4 h-4" /> Github
+              </a>
+            </Button>
+            <Button variant="outline" className="stamp gap-2" asChild>
+              <a href="https://linkedin.com/in/lohithbuilds/" target="_blank">
+                <Linkedin className="w-4 h-4" /> Linkedin
+              </a>
+            </Button>
           </div>
         </div>
 
@@ -102,26 +102,26 @@ export default function Contact() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="p-8 border-2 border-border bg-card shadow-lg relative overflow-hidden"
+          className="sheet relative overflow-hidden"
         >
           {status === "success" ? (
-             <motion.div 
-               initial={{ opacity: 0, scale: 0.9 }}
-               animate={{ opacity: 1, scale: 1 }}
-               className="h-[400px] flex flex-col items-center justify-center text-center space-y-6"
-             >
-                <div className="w-16 h-16 bg-amber-primary/20 text-amber-primary flex items-center justify-center rounded-full">
-                  <Send className="w-8 h-8" />
-                </div>
-                <div className="font-mono text-sm space-y-2">
-                   <p className="text-amber-primary">{">"} message.send()</p>
-                   <p className="text-green-500 font-bold tracking-widest uppercase animate-pulse">Status: 200 OK</p>
-                   <p className="opacity-60 pt-4">I'll get back to you across the wire soon.</p>
-                </div>
-                <Button variant="link" onClick={() => setStatus("idle")} className="text-amber-primary font-accent uppercase tracking-widest font-bold">
-                   Open Shell Again
-                </Button>
-             </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="h-[400px] flex flex-col items-center justify-center text-center space-y-6"
+            >
+              <div className="w-16 h-16 border border-amber-primary text-amber-primary flex items-center justify-center rounded-full">
+                <Send className="w-8 h-8" />
+              </div>
+              <div className="font-mono text-sm space-y-2">
+                <p className="text-amber-primary">{">"} message.send()</p>
+                <p className="text-green-500 font-bold tracking-widest uppercase animate-pulse">Status: 200 OK</p>
+                <p className="opacity-60 pt-4">I'll get back to you across the wire soon.</p>
+              </div>
+              <Button variant="link" onClick={() => setStatus("idle")} className="typed-link font-sans">
+                Open Shell Again
+              </Button>
+            </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
@@ -131,8 +131,8 @@ export default function Contact() {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-12"
-                  placeholder="ALAN TURING"
+                  className="typed-field h-12"
+                  placeholder="CRISTIANO VERSTAPPEN"
                 />
               </div>
               <div className="space-y-2">
@@ -143,7 +143,7 @@ export default function Contact() {
                   name="contact"
                   value={formData.contact}
                   onChange={handleChange}
-                  className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-12"
+                  className="typed-field h-12"
                   placeholder="+91 00000 00000"
                 />
               </div>
@@ -154,12 +154,12 @@ export default function Contact() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  className="border-2 border-border rounded-none bg-muted/30 focus:border-amber-primary focus:ring-0 h-32 resize-none"
+                  className="typed-field h-32 resize-none"
                   placeholder="Let's build a..."
                 />
               </div>
 
-              <Button type="submit" disabled={status === "sending"} className="w-full bg-amber-primary hover:bg-amber-dim text-background rounded-none h-14 font-accent font-bold uppercase tracking-[0.2em] group">
+              <Button type="submit" disabled={status === "sending"} className="w-full stamp h-14 group">
                 {status === "sending" ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : (
                   <>
                     Initialize Connection
@@ -175,14 +175,11 @@ export default function Contact() {
               )}
 
               <div className="pt-4 flex items-center gap-2 opacity-20 font-mono text-[10px] uppercase tracking-tighter">
-                 <div className="w-2 h-2 bg-amber-primary rounded-full animate-pulse" />
-                 Secure end-to-end transmission
+                <div className="w-2 h-2 bg-amber-primary rounded-full animate-pulse" />
+                Secure end-to-end transmission
               </div>
             </form>
           )}
-
-          {/* Background Decor */}
-          <div className="absolute -top-10 -left-10 w-20 h-20 bg-amber-primary/10 blur-3xl pointer-events-none" />
         </motion.div>
       </div>
     </section>
