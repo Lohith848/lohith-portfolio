@@ -25,3 +25,8 @@ It highlights the tools I use, the products I build, and the ideas I turn into r
 - Contact section for easy communication
 - Clean component-based structure
 - Optimized for fast loading and smooth navigation
+
+
+## Author 
+
+Lohith G
