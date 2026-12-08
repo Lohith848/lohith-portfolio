@@ -7,11 +7,7 @@ interface Tool {
   desc: string;
   icon: any;
 }
-<p className="max-w-2xl text-muted-foreground leading-relaxed mb-12">
-  AI doesn't replace how I think—it expands how I build.
-  Each tool has a specific role in my workflow, from architecture
-  and coding to research, automation, and rapid experimentation.
-</p>
+
 const tools: Tool[] = [
   {
     name: "Claude",
@@ -57,21 +53,27 @@ export default function AIToolsBelt() {
       <aside className="paper-rail">
         <span className="paper-label">// TOOLBELT</span>
       </aside>
-      <div className="paper-body">
-        <h2 className="text-4xl md:text-5xl font-heading mb-12 h-display">
+      {/* min-w-0 stops the card row from stretching this column */}
+      <div className="paper-body min-w-0 w-full">
+        <h2 className="text-4xl md:text-5xl font-heading mb-6 h-display">
           The AI Arsenal<span className="text-amber-primary">.</span>
         </h2>
+        <p className="max-w-2xl text-muted-foreground leading-relaxed mb-12">
+          AI doesn't replace how I think—it expands how I build.
+          Each tool has a specific role in my workflow, from architecture
+          and coding to research, automation, and rapid experimentation.
+        </p>
 
         <div className="relative">
           <div className="flex gap-6 overflow-x-auto no-scrollbar pb-8 snap-x">
             {tools.map((tool, i) => (
               <motion.div
                 key={tool.name}
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="flex-shrink-0 w-80 snap-center"
+                className="flex-shrink-0 w-[85%] sm:w-80 snap-center"
               >
                 <div className="sheet h-full group">
                   <div className="flex justify-between items-start mb-6">
