@@ -21,7 +21,7 @@ export default function Footer() {
           </div>
           <div className="flex flex-col gap-2">
             <span className="opacity-30">legal</span>
-            <p>© 2026</p>
+            <p>© 2027</p>
             <p>All Rights Reserved</p>
           </div>
         </div>
